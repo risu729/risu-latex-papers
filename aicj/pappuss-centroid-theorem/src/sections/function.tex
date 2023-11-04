@@ -1,0 +1,145 @@
+\section{Arbitrary Function}
+
+The method for the parabola is suitable to generalize since it does not use any specific properties of the parabola.
+
+Consider a solid of a locus of a circle $D$ with radius $r$ when the center of $D$ moves along a curve $C$.
+$D$ remains perpendicular to $C$ at all points and $r$ is taken not the solid to intersect itself.
+
+\begin{equation}
+  C: y = f(x),\ z = 0,\ p \le x \le q,\ f \in C^2\qty(\mathbb{R})
+\end{equation}
+
+where $C^2\qty(\mathbb{R})$ is the set of functions that the function and its derivative are both continuously differentiable~\cite{Smoothness2023}.
+
+Slice the solid by a plane parallel to the $XY$-plane.
+The upper and lower bounds of the generated solid are the loci of intersections of the normal $n_t$ of $C$ at $(t, f(t))$ and the circle with radius $s$ centered at $(t, f(t))$, where $t$ is the parameter of the function $f$.
+
+The normal is,
+
+\begin{equation}
+  n_t: \qty(x - t) + f'(t)\qty(y - f(t)) = 0 \label{eq:normal-f}
+\end{equation}
+
+The circle is,
+
+\begin{equation}
+  \qty(x - t)^2 + \qty(y - f(t))^2 = s^2 \label{eq:circle-f}
+\end{equation}
+
+Substitute \eqref{eq:normal-f} to \eqref{eq:circle-f},
+
+\begin{align}
+  \qty[-f'(t)\qty(y - f(t))]^2 + \qty(y - f(t))^2                   & = s^2                                     \\
+  \qty(y-f(t))^2\qty(f'(t)^2 + 1)                                   & = s^2                                     \\
+  y                                                                 & = \pm \frac{s}{\sqrt{f'(t)^2 + 1}} + f(t) \\
+  (x-t) + f'(t)\qty(\pm \frac{s}{\sqrt{f'(t)^2 + 1}} + f(t) - f(t)) & = 0                                       \\
+  x                                                                 & = t \mp \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}
+\end{align}
+
+Here, for $y$,
+
+\begin{align}
+                & s \ge 0, \sqrt{f'(t)^2 + 1} > 0                                         \\
+  \Rightarrow\  & \frac{s}{\sqrt{f'(t)^2 + 1}} \ge 0                                      \\
+  \Rightarrow\  & t^2 + \frac{s}{\sqrt{f'(t)^2 + 1}} \ge t^2 - \frac{s}{\sqrt{4 t^2 + 1}}
+\end{align}
+
+Hence, the curves are,
+
+\begin{align}
+  g & :
+  \begin{cases}
+    x = t - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}   \\
+    y = t^2 + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}} \\
+  \end{cases} \\
+  h & :
+  \begin{cases}
+    x = t + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}   \\
+    y = t^2 - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}} \\
+  \end{cases}
+\end{align}
+
+where $g$ is the upper curve and $h$ is the lower curve since $y$ of $g$ is greater than or equal to $y$ of $h$.
+
+Let $x$ of $g$ be $u(t)$ and $x$ of $h$ be $v(t)$.
+
+\begin{align}
+  u(t) & = t - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}} \\
+  v(t) & = t + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}
+\end{align}
+
+Then the area of the cross-section $A(z)$ is,
+
+\begin{equation}
+  A(z) = \int_{u(p)}^{u(q)} g \dd{x} - \int_{v(p)}^{v(q)} h \dd{x} + \int_{v(p)}^{u(p)} n_p \dd{x} - \int_{v(q)}^{u(q)} n_q \dd{x} \label{eq:area-f}
+\end{equation}
+
+$n_t$ is an implicit function of $x$ and $y$ so represent it as an explicit function of $x$ to integrate.
+
+\begin{equation}
+  n_t:
+  \begin{cases}
+    y = - \frac{x-t}{f'(t)} + f(t) & (f'(t) \ne 0) \\
+    x = 0                          & (f'(t) = 0)
+  \end{cases}
+\end{equation}
+
+If $f'(t) \ne 0$,
+
+\begin{align}
+  \int_{v(t)}^{u(t)} n_t \dd{x} %
+   & = \int_{t + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}}^{t - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}} \qty[- \frac{x-t}{f'(t)} + f(t)] \dd{x}            \\
+   & = \qty[-\frac{x^2}{2f'(t)} + \qty(\frac{t}{f'(t)}f(t)) t]_{t + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}}^{t - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}}} \\
+  \begin{split}
+    & = -\frac{1}{2f'(t)}\qty[\qty(t - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}})^2-\qty(t + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}})^2] \\
+    &\qquad + \qty(\frac{t}{f'(t)}f(t))\qty[\qty(t - \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}})-\qty(t + \frac{f'(t)s}{\sqrt{f'(t)^2 + 1}})] \\
+  \end{split}                                   \\
+  \begin{split}
+    & = -\frac{1}{2f'(t)}\qty(-4t \frac{sf'(t)}{\sqrt{f'(t)^2+1}}) \\
+    & \qquad + \qty(\frac{t}{f'(t)+f(t)})\qty(-2 \frac{sf'(t)}{\sqrt{f'(t)^2 + 1}})       \\
+  \end{split}                                                                 \\
+   & = - \frac{2sf(t)f'(t)}{\sqrt{f'(t)^2 + 1}} \label{eq:nint-f}
+\end{align}
+
+If $f'(t) = 0$,
+
+\begin{align}
+  \int_{v(0)}^{u(0)} n_0 \dd{x} %
+   & = \int_{0}^{0} n_0 \dd{x} \\
+   & = 0
+\end{align}
+
+This matches with \eqref{eq:nint-f}.
+
+\begin{align}
+  \left. - \frac{2sf(t)f'(t)}{\sqrt{f'(t)^2 + 1}} \right|_{f'(t) = 0}%
+   & = 0
+\end{align}
+
+Hence, \eqref{eq:nint-f} is true for any $t$.
+
+Use integration by substitution to integrate parametric equations in \eqref{eq:area-f}.
+
+\begin{align}
+  x         & = t \mp \frac{sf'(t)}{\sqrt{f'(t)^2 + 1}}                                                                               \\
+  \dv{x}{t} & = 1 \mp \frac{sf''(t)\sqrt{f'(t)^2+1} - sf'(t) \qty[\frac{1}{2}\qty(f'(t)^2+1)^{-\frac{1}{2}} 2f'(t)f''(t)]}{f'(t)^2+1} \\
+            & = 1 \mp \frac{sf''(t)\qty(f'(t)^2+1) - sf'(t)^2f''(t)}{\sqrt{f'(t)^2+1}^3}                                              \\
+            & = 1 \mp \frac{sf''(t)}{\sqrt{f'(t)^2+1}^3}
+\end{align}
+
+\begin{align}
+  A(z) & = \int_{u(p)}^{u(q)} g \dd{x} - \int_{v(p)}^{v(q)} h \dd{x} + \int_{v(p)}^{u(p)} n_p \dd{x} - \int_{v(q)}^{u(q)} n_q \dd{x} \\
+  \begin{split}
+    & =\int_p^q \qty(f(t) + \frac{s}{\sqrt{f'(t)^2+1}}) \qty(1 - \frac{sf''(t)}{\sqrt{f'(t)^2+1}^3}) \dd{t}                       \\
+    & \qquad - \int_p^q \qty(f(t) - \frac{s}{\sqrt{f'(t)^2+1}}) \qty(1 + \frac{sf''(t)}{\sqrt{f'(t)^2+1}^3}) \dd{t}              \\
+    & \qquad - \frac{2sf(p)f'(p)}{\sqrt{f'(p)^2 + 1}} + \frac{2sf(q)f'(q)}{\sqrt{f'(q)^2 + 1}} \\
+  \end{split}            \\
+  \begin{split}
+    & = 2s \left[ \int_p^q \frac{1}{\sqrt{f'(t)^2+1}} \dd{t} - \int_p^q \frac{f(t)f''(t)}{\sqrt{f'(t)^2+1}^3} \dd{t} \right. \\
+      & \qquad \left. + \frac{f(p)f'(p)}{\sqrt{f'(p)^2 + 1}} - \frac{f(q)f'(q)}{\sqrt{f'(q)^2 + 1}} \right]
+  \end{split}
+\end{align}
+
+Here, the integration by substitution cannot be used as in parabola.
+To substitute $f'(t) = \tan(\theta), -\frac{2}{\pi} < \theta < \frac{2}{\pi}$ is unacceptable for arbitrary function $f(t)$ since $\tan(\theta) -\frac{2}{\pi} < \theta < \frac{2}{\pi}$ is a monotonic function but $f'(t)$ might not.
+Hence, I cannot find a way to solve $A(z)$.

@@ -1,0 +1,59 @@
+\subsection{Half circle}
+
+Since the circle is not a function, use a half circle instead.
+
+Consider a solid of a locus of a circle $D$ with radius $r, r < 1$ when the center of $D$ moves along a half circle $C$.
+$D$ remains perpendicular to $C$ at all points.
+
+\begin{equation}
+  C: y = \sqrt{1 - x^2},\ z = 0,\ -1 \le x \le 1
+\end{equation}
+
+Slice the solid by a plane parallel to the $XY$-plane.
+The cross-section is shown in \autoref{fig:line-cross-section}.
+
+\begin{figure}[H]
+
+  \centering
+
+  \begin{tikzpicture}
+    \draw [->,>=stealth,semithick] (-5,0) -- (5,0) node [right] {$x$};
+    \draw [->,>=stealth,semithick] (0,-1) -- (0,5) node [above] {$y$};
+    \coordinate (O) at (0,0);
+    \draw (O) node [below left] {O};
+
+    \draw [ultra thick] (2,0) arc (0:180:2) node [above right] {$y=\sqrt{1 - x^2}$} ; % Half circle
+
+    \draw (3,0) arc (0:180:3);
+    \draw (1,0) arc (0:180:1);
+
+    \draw (3, 0) node [below] {$1 + s$};
+    \draw (2, 0) node [below] {$1$};
+    \draw (1, 0) node [below] {$1 - s$};
+
+  \end{tikzpicture}
+  \caption{Cross section of the solid} \label{fig:circle-cross-section}
+\end{figure}
+
+The area of the cross-section is,
+
+\begin{align}
+  A(z) & = \frac{1}{2} \qty[\pi \qty(1 + s)^2 - \pi \qty(1 - s)^2] \\
+       & = 2 \pi s
+\end{align}
+
+where $s$ is the height of circle $D$ at $z$.
+
+\begin{align}
+  s = \sqrt{r^2 - z^2}
+\end{align}
+
+Hence, the volume of the solid is,
+
+\begin{align}
+  V & = \int_{-1}^1 A(z) \dd{z}                                        \\
+    & = \int_{-1}^1 2 \pi s \dd{z}                                     \\
+    & = 2 \pi \int_{-1}^1 \sqrt{r^2 - z^2} \dd{z}                      \\
+    & = 2 \pi \frac{\pi r^2}{2}\ \because \text{\eqref{eq:s-integral}} \\
+    & = \pi^2 r^2
+\end{align}

@@ -1,0 +1,26 @@
+\section{Introduction}
+
+Pappus's centroid theorem is about a revolution in geometry found by Pappus of Alexandria in the 4th century CE~\cite{PappusWikipedia}.
+It is also well known as the Pappus-Guldinus theorem in Japan.
+Its second theorem states the volume $V$ of a solid of a locus of a plane figure $F$ when $F$ rotated about an external axis is,
+
+\begin{equation}
+  V = AL \label{eq:pappus}
+\end{equation}
+
+where $A$ is the area of $F$, and $L$ is the circumference of the circle the geometric centroid of $F$ traveled~\cite{PappusWikipedia}.
+
+I learned about this in math class in elementary school.
+I did not know about its proof but was very interested in it.
+This year, I learned about integration to calculate the volume of revolution in Math AA class.
+Pappus's centroid theorem was not in its content, so I researched it and found that its proof differed slightly from what I learned in the class because it used shell integration~\cite{PappusGuldinusTheoremIts2021}.
+
+While reading the Wikipedia article about Pappus's centroid theorem, I found that it is generalizable to arbitrary curves from the rotation~\cite{PappusWikipedia} where $L$ in \eqref{eq:pappus} is the arc length of the curve the geometric centroid of $F$ traveled.
+Note that it is limited to curves and plane figures that the generated solid does not intersect itself.
+I read through its proof by Adolph Winkler Goodman and Gary Goodman in 1969~\cite{goodmanGeneralizationsTheoremsPappus1969}.
+Still, I could not understand it since it used advanced math concepts like line integral, multiple integral, partial differentiation, etc.
+Also, I found another proof online~\cite{mathlogPappus}, but it also used multiple integral.
+However, I thought I might prove it by only using the math concepts I learned in Math AA.
+
+In this paper, I will try to prove the generalization of Pappus's centroid theorem for a solid of a locus of a circle when the geometric centroid of it moves along a curve expressed as $f(x)$.
+It is limited only to circles, not arbitrary plane figures, and curves can be defined by $f(x)$, not arbitrary curves, to simplify the proof.

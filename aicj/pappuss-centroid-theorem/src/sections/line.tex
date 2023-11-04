@@ -1,0 +1,132 @@
+\subsection{Line}
+
+Consider a solid of a locus of a circle $D$ with radius $r$ when the center of $D$ moves along a line segment $C$.
+$D$ remains perpendicular to $C$ at all points.
+
+\begin{equation}
+  C: y = 0,\ z = 0,\ p \le x \le q
+\end{equation}
+
+In this case, the generated solid is a cylinder with height $q-p$ and radius $r$ as shown in Figure \autoref{fig:line}.
+
+\pgfmathsetmacro\r{1}
+\pgfmathsetmacro\p{-3}
+\pgfmathsetmacro\q{2}
+
+\begin{figure}[H]
+
+  \centering
+
+  \begin{tikzpicture}
+    \draw [semithick] (-5,0) -- ({\p},0);
+    \draw [dashed,semithick] ({\p},0) -- ({\q},0);
+    \draw [->,>=stealth,semithick] ({\q},0) -- (5,0) node [right] {$x$};
+
+    \draw [semithick] (-2,-2) -- ({-\r},{-\r});
+    \draw [dashed,semithick] ({-\r},{-\r}) -- ({\r},{\r});
+    \draw [->,>=stealth,semithick] ({\r},{\r}) -- (2,2) node [above] {$y$};
+
+    \draw [semithick] (0,-2.5) -- (0,{-\r});
+    \draw [dashed,semithick] (0,{-\r}) -- (0,{\r});
+    \draw [->,>=stealth,semithick] (0,{\r}) -- (0,2.5) node [above] {$z$};
+
+    \draw (0,0) node [above left] {O};
+
+    \draw ({\p},{-\r}) -- ({\q},{-\r}); % Bottom line
+    \draw ({\p},{\r}) -- ({\q},{\r}); % Top line
+    \draw ({\p},{-\r}) arc (270:90:{\r/sqrt(2)} and {\r}); % Left edge
+    \draw [dashed] ({\p},{-\r}) arc (-90:90:{\r/sqrt(2)} and {\r}); % Left edge
+    \draw ({\q},0) ellipse ({\r/sqrt(2)} and {\r});% Right edge
+
+    \draw ({\p},0) node [below] {$p$};
+    \draw ({\q},0) node [below] {$q$};
+    \draw (0,{\r}) node [above left] {$r$};
+    \draw (0,{-\r}) node [below left] {$-r$};
+
+  \end{tikzpicture}
+  \caption{The generated cylinder} \label{fig:line}
+\end{figure}
+
+Slice the solid by a plane parallel to the $XY$-plane.
+The cross-section is shown in \autoref{fig:line-cross-section}.
+
+\pgfmathsetmacro\s{1}
+
+\begin{figure}[H]
+
+  \centering
+
+  \begin{tikzpicture}
+    \draw [->,>=stealth,semithick] (-5,0) -- (5,0) node [right] {$x$};
+    \draw [->,>=stealth,semithick] (0,-2.5) -- (0,2.5) node [above] {$y$};
+    \coordinate (O) at (0,0);
+    \draw (O) node [below left] {O};
+
+    \draw [ultra thick] ({\p},0) -- ({\q},0) plot ({\q},0) node [above right] {$y=0$} ; % Line
+
+    \draw ({\p},{-\s}) rectangle ({\q},{\s});
+
+    \coordinate (P) at ({\p}, 0);
+    \coordinate (Pu) at ({\p}, {\s});
+    \coordinate (Q) at ({\q}, 0);
+    \coordinate (Qu) at ({\q}, {\s});
+
+    \draw ($(P)!5pt!(Pu)$)--($(P)!5pt!(Pu)!5pt!270:(Pu)$)--($(P)!5pt!(O)$); % Perpendicular at P
+    \draw ($(Q)!5pt!(Qu)$)--($(Q)!5pt!(Qu)!5pt!90:(Qu)$)--($(Q)!5pt!(O)$); % Perpendicular at Q
+
+    \draw[dashed] (P) node [below left] {$p$}; % p
+    \draw[dashed] (Q) node [below right] {$q$}; % q
+    \draw (0,{\s}) node [above left] {$s$};
+    \draw (0,{-\s}) node [below left] {$-s$};
+
+  \end{tikzpicture}
+  \caption{Cross section of the solid} \label{fig:line-cross-section}
+\end{figure}
+
+The area of the cross-section is,
+
+\begin{equation}
+  A(z) = 2s(p-q)
+\end{equation}
+
+where $s$ is the height of circle $D$ at $z$.
+
+\begin{align}
+  s = \sqrt{r^2 - z^2}
+\end{align}
+
+Hence, the volume of the solid is,
+
+\begin{align}
+  V & = \int_p^q A(z) \dd{z}                     \\
+    & = \int_p^q 2 \sqrt{r^2 - z^2} (p-q) \dd{z} \\
+    & = 2(p-q) \int_p^q \sqrt{r^2 - z^2} \dd{z}  \\
+\end{align}
+
+Let $z = r \sin(\theta),\ -\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, then $\dv{z}{\theta} = r \cos(\theta)$.
+By integration by substitution,
+
+\begin{align}
+  \int_{-r}^r \sqrt{r^2-z^2} \dd{z} & = \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \sqrt{r^2 - r \sin[2](\theta)} \cdot r \cos(\theta) \dd{\theta} \\
+                                    & = r^2 \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \cos[2](\theta) \dd{\theta}                                 \\
+                                    & = r^2 \int_{-\frac{\pi}{2}}^{\frac{\pi}{2}} \frac{1 + \cos(2 \theta)}{2} \dd{\theta}                    \\
+                                    & = r^2 \qty[\frac{\theta}{2} + \frac{\sin(2 \theta)}{4}]_{-\frac{\pi}{2}}^{\frac{\pi}{2}}                \\
+                                    & = r^2 \qty[\qty(\frac{\pi}{4} + \frac{\sin(\pi)}{4}) - \qty(-\frac{\pi}{4} + \frac{\sin(-\pi)}{4})]     \\
+                                    & = \frac{\pi r^2}{2} \label{eq:s-integral}
+\end{align}
+
+Hence,
+
+\begin{align}
+  V & = 2(p-q) \frac{\pi r^2}{2} \\
+    & = \pi r^2 (p-q)
+\end{align}
+
+Here, from the generalization of Pappus's centroid theorem, the volume of the solid is,
+
+\begin{align}
+  V & = AL            \\
+    & = \pi r^2 (p-q)
+\end{align}
+
+Therefore, the volume of the solid calculated by the method of cross-sections coincides with the volume calculated by the generalization of Pappus's centroid theorem.
