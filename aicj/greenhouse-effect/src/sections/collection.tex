@@ -1,0 +1,67 @@
+\section{Data Collection and Analysis}
+
+This paper uses a report by Intergovernmental Panel on Climate Change (IPCC) as a source of greenhouse effect data.
+IPCC is the United Nations body for assessing the science related to climate change.
+For the data of IR spectra of gases, it uses NIST Chemistry WebBook~\cite{NISTChemistryWebBook} as a source.
+NIST is the National Institute of Standards and Technology, a part of the United States Department of Commerce that advances measurement science, standards, and technology in ways that enhance economic security and improve quality of life~\cite{NIST2009}.
+These sources were selected because they contained much data and were reliable since they are governmental organizations.
+
+\subsection{IPCC Report}
+
+This paper uses the newest report from IPCC, IPCC Sixth Assessment Report.
+The data are taken from Working Group I: The Physical Science Basis, Chapter 7: The Earth's Energy Budget, Climate Feedbacks and Climate Sensitivity~\cite{ipccar6wg1chapter7}, Supplementary Material, Table 7.SM.7 | Greenhouse gas lifetimes, radiative efficiencies, global warming potentials (GWPs), global temperature potentials (GTPs) and cumulative global temperature potentials (CGTPs).
+The report is published in a PDF file, so I converted the table to a CSV file to import into Google Sheets.
+
+\subsection{NIST Chemistry WebBook}
+
+I collected the data of IR spectra from the NIST Chemistry WebBook.
+It offers search in several ways, for example, by formula, name, IUPAC identifier, CAS registry number, etc.
+In this data collection, first searched by formula, and if not found, by name for each species.
+The data from the IPCC report contained $248$ species, so I wrote a program in Java to scrape the IR spectra data from the website.
+For the scraping, it uses Jsoup, a Java library for working with real-world HTML~\cite{hedleyJsoupJavaHTML2023}, with a time interval of around 1 second between each request to avoid overloading the server of NIST.
+The program ignored species with no spectra in the NIST Chemistry WebBook since the total number of species was large enough to analyze the data.
+The program recorded the wavenumber with maximum absorbance when the species had spectra.
+The spectra have several peaks other than the maximum absorbance, but the program only recorded the maximum to simplify the processing.
+For the species with several spectra data, the program records the median of wavenumbers with a maximum absorbance of each spectrum, not their mean, because some species had outliers.
+NIST Chemistry WebBook provides the IR spectra in images and JCAMP-DX format.
+JCAMP-DX format is a standard text-based format for spectral data standardized by The International Union of Pure and Applied Chemistry (IUPAC)~\cite{JCAMPDX}.
+The program used JCAMP-DX format because it is easier to read text-based format than to read images.
+I looked for libraries to read JCAMP-DX format files and found JSpecView, a Java program for displaying them~\cite{JSpecViewProject2019}.
+However, it was complicated and old, so I could not modify it.
+Hence, I wrote a program to read the JCAMP-DX files from scratch in Java using regular expressions.
+The program also records other metadata of the species.
+
+\subsection{Data Processing}
+The NIST Chemistry Webbook's chemical formula search does not distinguish species' structure.
+For example, it treats \ce{CHF2CH3}, 1,1-difluoroethane, and \ce{CH2FCH2F}, 1,2-difluoroethane, as the same.
+Hence, some species from the IPCC report matched the other species.
+To resolve this issue, I made a sheet to compare the results and checked whether they were the same manually for $291$ species.
+\autoref{fig:compare} is a part of the sheet.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/compare.jpg}
+  \caption{A part of the sheet to compare the results}
+  \label{fig:compare}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/chart.png}
+  \caption{IR Spectrum Peek Wavenumber vs Radiative Efficiency}
+  \label{fig:chart}
+\end{figure}
+
+The scatter chart of the final data is \autoref{fig:chart}.
+Radiative efficiency is the measure of the greenhouse effect without considering the lifetime of the species.
+
+\begin{figure}[H]
+  \centering
+  \caption{The radiative efficiency and the IR spectrum peak wavenumber}
+  \includegraphics[width=\linewidth]{images/raw1.jpg}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{images/raw2.jpg}
+\end{figure}
