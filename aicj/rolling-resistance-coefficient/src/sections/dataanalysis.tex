@@ -1,0 +1,191 @@
+\section{Data Analysis}
+
+\subsection{Raw Data}
+
+The raw data from the sensor is in appendix \ref{sec:rawdata} since it has 1510 rows.
+
+\subsection{Calculating Acceleration}
+
+First, calculate the acceleration of the body for each trial since they have different initial displacements and velocities.
+I got the displacement, instantaneous velocities, and instantaneous accelerations for every $\SI{0.05}{\s}$ from the sensor.
+However, I need to get the average acceleration for this experiment, so I calculate it from the displacements and initial velocities.
+
+I decided to use the data from $\SI{-0.50}{\s}$ to $\SI{0.80}{\s}$.
+The negative time is because I used the sensor settings that automatically start recording when the body starts moving.
+Then the sensor treats the time it starts recording as $\SI{0}{\s}$.
+I plotted the displacement vs. time graph in \autoref{fig:dvst} to determine the end time.
+The flat graph represents the body stopped moving, and the outliers represent the body jumping at the incline's end.
+Hence the time the body rolls down the incline can be determined as around $\SI{0.8}{\s}$.
+
+\pgfplotstableread[col sep=comma]{rawdata.csv}\rawdatacsv
+
+\begin{figure}[htbp]
+
+    \centering
+    \caption{Displacement vs Time in 30 trials} \label{fig:dvst}
+    \begin{tikzpicture}
+        \begin{axis}[
+                width=85mm, height=65mm,
+                no markers,
+                xmin=-0.5,
+                xmax=2,
+                ymin=0,
+                xlabel={Time $t/\si{\s}$},
+                ylabel={Displacement $s/\si{\m}$},
+            ]
+            \addplot table [x=t,y=60-1]{\rawdatacsv};
+            \addplot table [x=t,y=60-2]{\rawdatacsv};
+            \addplot table [x=t,y=60-3]{\rawdatacsv};
+            \addplot table [x=t,y=60-4]{\rawdatacsv};
+            \addplot table [x=t,y=60-5]{\rawdatacsv};
+            \addplot table [x=t,y=60-6]{\rawdatacsv};
+            \addplot table [x=t,y=50-1]{\rawdatacsv};
+            \addplot table [x=t,y=50-2]{\rawdatacsv};
+            \addplot table [x=t,y=50-3]{\rawdatacsv};
+            \addplot table [x=t,y=50-4]{\rawdatacsv};
+            \addplot table [x=t,y=50-5]{\rawdatacsv};
+            \addplot table [x=t,y=50-6]{\rawdatacsv};
+            \addplot table [x=t,y=40-1]{\rawdatacsv};
+            \addplot table [x=t,y=40-2]{\rawdatacsv};
+            \addplot table [x=t,y=40-3]{\rawdatacsv};
+            \addplot table [x=t,y=40-4]{\rawdatacsv};
+            \addplot table [x=t,y=40-5]{\rawdatacsv};
+            \addplot table [x=t,y=40-6]{\rawdatacsv};
+            \addplot table [x=t,y=30-1]{\rawdatacsv};
+            \addplot table [x=t,y=30-2]{\rawdatacsv};
+            \addplot table [x=t,y=30-3]{\rawdatacsv};
+            \addplot table [x=t,y=30-4]{\rawdatacsv};
+            \addplot table [x=t,y=30-5]{\rawdatacsv};
+            \addplot table [x=t,y=30-6]{\rawdatacsv};
+            \addplot table [x=t,y=20-1]{\rawdatacsv};
+            \addplot table [x=t,y=20-2]{\rawdatacsv};
+            \addplot table [x=t,y=20-3]{\rawdatacsv};
+            \addplot table [x=t,y=20-4]{\rawdatacsv};
+            \addplot table [x=t,y=20-5]{\rawdatacsv};
+            \addplot table [x=t,y=20-6]{\rawdatacsv};
+        \end{axis}
+    \end{tikzpicture}
+\end{figure}
+
+The acceleration is calculated by the following equation:
+
+\begin{align}
+    s & = v_i t + \frac{1}{2} at^2                                               \\
+    a & = \frac{2\qty(s-v_i t)}{t^2}                                             \\
+      & = \frac{2\qty[\qty(s_f - s_i) - v_i \qty(t_f - t_i)]}{\qty(t_f - t_i)^2} \\
+\end{align}
+
+where $s$ is the displacement, $v$ is the velocity, $a$ is the acceleration, $t$ is the time, and the subscripts $i$ and $f$ represent the initial and final values.
+
+I used Google Sheets for data processing and used the \textit{QUERY} function to pick the data from the raw data.
+The picked raw data and the calculated acceleration are in table \ref{tab:acceleration}.
+
+Since $t_i$ and $t_f$ have no uncertainties, the uncertainty of $a$ is calculated by the following equation:
+
+\begin{align}
+    \Delta a & = \frac{\Delta \qty(2\qty(s_f-s_i) - u(t_f-t_i))}{(t_f-t_i)^2}                \\
+             & = \frac{2\qty[\Delta s_f + \Delta s_i + \Delta u \qty(t_f-t_i)]}{(t_f-t_i)^2}
+\end{align}
+
+The acceleration $a$ does not differ much in each mass of the body. However, this matches with the theorem because the mass of the body does not affect the acceleration of the body.
+
+TODO: Prove that the mass of the body does not affect the acceleration of the body.
+
+\begin{table}
+    \centering
+    \caption{Calculated acceleration of the body}
+    \label{tab:acceleration}
+    \begin{tabular}{
+            @{}
+            S[table-format=4.1, table-figures-uncertainty=1]
+            S[table-format=+1.2]
+            S[table-format=1.2]
+            S[table-format=1.3, table-figures-uncertainty=1]
+            S[table-format=1.2, table-figures-uncertainty=1]
+            S[table-format=+1.3, table-figures-uncertainty=1]
+            S[table-format=1.2, table-figures-uncertainty=1]
+            @{}
+        }
+        \toprule
+        \cth{$m/\si{\g}$} & \cth{$t_i/\si{\s}$} & \cth{$t_f/\si{\s}$} & \cth{$s_i/\si{\m}$} & \cth{$s_f/\si{\m}$} & \cth{$v_i/\si{\m \s^{-1}}$} & \cth{$a/\si{\m \s^{-2}}$} \\
+        \midrule
+        898.3+-0.1        & -0.50               & 0.80                & 0.258+-0.002        & 1.302+-0.002        & 0.024+-0.004                & 1.20+-0.01                \\
+        898.3+-0.1        & -0.50               & 0.80                & 0.258+-0.002        & 1.365+-0.002        & 0.027+-0.004                & 1.27+-0.01                \\
+        898.3+-0.1        & -0.50               & 0.80                & 0.247+-0.002        & 1.398+-0.002        & 0.009+-0.004                & 1.35+-0.01                \\
+        898.3+-0.1        & -0.50               & 0.80                & 0.252+-0.002        & 1.392+-0.002        & 0.035+-0.004                & 1.29+-0.01                \\
+        898.3+-0.1        & -0.50               & 0.80                & 0.247+-0.002        & 1.367+-0.002        & 0.026+-0.004                & 1.29+-0.01                \\
+        898.3+-0.1        & -0.50               & 0.80                & 0.255+-0.002        & 1.370+-0.002        & 0.028+-0.004                & 1.28+-0.01                \\
+        963.1+-0.1        & -0.50               & 0.80                & 0.260+-0.002        & 1.345+-0.002        & 0.035+-0.004                & 1.23+-0.01                \\
+        963.1+-0.1        & -0.50               & 0.80                & 0.247+-0.002        & 1.373+-0.002        & 0.006+-0.004                & 1.32+-0.01                \\
+        963.1+-0.1        & -0.50               & 0.80                & 0.257+-0.002        & 1.255+-0.002        & 0.036+-0.004                & 1.13+-0.01                \\
+        963.1+-0.1        & -0.50               & 0.80                & 0.252+-0.002        & 1.367+-0.002        & 0.047+-0.004                & 1.25+-0.01                \\
+        963.1+-0.1        & -0.50               & 0.80                & 0.255+-0.002        & 1.292+-0.002        & 0.037+-0.004                & 1.17+-0.01                \\
+        963.1+-0.1        & -0.50               & 0.80                & 0.251+-0.002        & 1.413+-0.002        & 0.052+-0.004                & 1.30+-0.01                \\
+        1024.7+-0.1       & -0.50               & 0.80                & 0.248+-0.002        & 1.472+-0.002        & 0.014+-0.004                & 1.43+-0.01                \\
+        1024.7+-0.1       & -0.50               & 0.80                & 0.247+-0.002        & 1.446+-0.002        & 0.012+-0.004                & 1.40+-0.01                \\
+        1024.7+-0.1       & -0.50               & 0.80                & 0.248+-0.002        & 1.477+-0.002        & 0.008+-0.004                & 1.44+-0.01                \\
+        1024.7+-0.1       & -0.50               & 0.80                & 0.250+-0.002        & 1.424+-0.002        & -0.011+-0.004               & 1.41+-0.01                \\
+        1024.7+-0.1       & -0.50               & 0.80                & 0.261+-0.002        & 1.434+-0.002        & 0.074+-0.004                & 1.27+-0.01                \\
+        1024.7+-0.1       & -0.50               & 0.80                & 0.250+-0.002        & 1.324+-0.002        & 0.044+-0.004                & 1.20+-0.01                \\
+        1090.8+-0.1       & -0.50               & 0.80                & 0.251+-0.002        & 1.456+-0.002        & 0.029+-0.004                & 1.38+-0.01                \\
+        1090.8+-0.1       & -0.50               & 0.80                & 0.248+-0.002        & 1.480+-0.002        & 0.028+-0.004                & 1.41+-0.01                \\
+        1090.8+-0.1       & -0.50               & 0.80                & 0.250+-0.002        & 1.469+-0.002        & 0.062+-0.004                & 1.35+-0.01                \\
+        1090.8+-0.1       & -0.50               & 0.80                & 0.250+-0.002        & 1.411+-0.002        & 0.005+-0.004                & 1.37+-0.01                \\
+        1090.8+-0.1       & -0.50               & 0.80                & 0.247+-0.002        & 1.469+-0.002        & 0.017+-0.004                & 1.42+-0.01                \\
+        1090.8+-0.1       & -0.50               & 0.80                & 0.259+-0.002        & 1.477+-0.002        & 0.061+-0.004                & 1.35+-0.01                \\
+        1110.6+-0.1       & -0.50               & 0.80                & 0.248+-0.002        & 1.555+-0.002        & -0.011+-0.004               & 1.56+-0.01                \\
+        1110.6+-0.1       & -0.50               & 0.80                & 0.247+-0.002        & 1.367+-0.002        & 0.002+-0.004                & 1.32+-0.01                \\
+        1110.6+-0.1       & -0.50               & 0.80                & 0.247+-0.002        & 1.304+-0.002        & 0.001+-0.004                & 1.25+-0.01                \\
+        1110.6+-0.1       & -0.50               & 0.80                & 0.247+-0.002        & 1.410+-0.002        & 0.000+-0.004                & 1.38+-0.01                \\
+        1110.6+-0.1       & -0.50               & 0.80                & 0.248+-0.002        & 1.496+-0.002        & -0.006+-0.004               & 1.49+-0.01                \\
+        1110.6+-0.1       & -0.50               & 0.80                & 0.247+-0.002        & 1.463+-0.002        & -0.001+-0.004               & 1.44+-0.01                \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+From the equation \eqref{Frr}, the rolling resistance can be calculated. The results are shown in table \ref{tab:rolling_resistance}.
+
+\begin{table}[h]
+    \centering
+    \caption{Calculated Rolling resistance} \label{tab:rolling_resistance}
+    \begin{tabular}{
+            @{}
+            S[table-format=4.1, table-figures-uncertainty=1]
+            S[table-format=+1.1]
+            S[table-format=1.1]
+            S[table-format=1.3, table-figures-uncertainty=1]
+            @{}
+        }
+        \toprule
+        \cth{$m/\si{\g}$} & \cth{$a/\si{\m \s^{-2}}$} & \cth{$F_N/\si{\N}$} & \cth{$F_{rr}/\si{\N}$} \\
+        \midrule
+        898.3+-0.1        & 1.28+-0.07                & 8.617+-0.008        & 0.684692098+-0.1       \\
+        963.1+-0.1        & 1.3+-0.1                  & 9.238+-0.009        & 0.729                  \\
+        1024.7+-0.1       & 1.3+-0.1                  & 9.829+-0.009        & 0.766                  \\
+        1090.8+-0.1       & 1.26+-0.04                & 10.46+-0.01         & 0.857                  \\
+        1110.6+-0.1       & 1.2+-0.2                  & 10.65+-0.01         & 0.881                  \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Then I plotted the graph of $F_{rr}$ against $F_N$. The result is shown in \autoref{fig:rolling_resistance}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+                width=85mm, height=65mm,
+                xmax=11,
+                xmin=0,
+                ymax=1,
+                ymin=0,
+                xlabel={Normal Force $F_N/\si{\N}$},
+                ylabel={Rolling Resistance $F_{rr}/\si{\N}$},
+            ]
+            \addplot coordinates {(8.617, 0.684692098) (9.238, 0.729) (9.829, 0.766) (10.46, 0.857) (10.65, 0.881)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Rolling resistance vs Normal force} \label{fig:rolling_resistance}
+\end{figure}
+
+Then I got the rolling resistance coefficient $C_{rr}$ using linear regression as $0.097$. This matches the data in Wikipedia~\cite{RollingResistanceWikipedia} and the data in the other website~\cite{x-engineer}.

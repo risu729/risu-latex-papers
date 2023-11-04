@@ -1,0 +1,202 @@
+\section{Background}
+
+A body rolling on the surface has rolling resistance, the drag force resisting the motion when the body rolls on a surface~\cite{RollingResistanceWikipedia}.
+Its causes are the hysteresis losses and the deformation of the wheel and the ground and
+The rolling resistance is an apparent force that generally describes the sum of all the drag forces resisting the rolling motion of the body.
+
+The rolling resistance $F_{rr}$ is proportional to the normal force $N$ so it is written as,
+
+\begin{equation}
+    F_{rr} = C_{rr} N
+\end{equation}
+
+where $C_{rr}$, the proportionality constant is rolling resistance coefficient~\cite{RollingResistanceWikipedia}.
+
+In this experiment, the normal force, $N$, is the independent variable, and the rolling resistance, $F_{rr}$, is the dependent variable.
+Therefore, the rolling resistance coefficient, $C_{rr}$, is the slope of the graph of $F_{rr}$ and $N$.
+
+To calculate rolling resistance without the normal force, consider a body with radius $r$ rolling on an incline with angle $\theta$ as shown in \autoref{fig:incline}.
+
+\begin{figure}[h]
+
+    \begin{center}
+        \begin{tikzpicture}
+
+            \draw (2 ,{2 * sqrt(3) / 3 + 0.8 * sqrt(3) * 2 / 3}) coordinate (o) circle (0.8);
+
+            \draw (o) -- node [above] {$R$} ++(0.8, 0);
+
+            \draw (0,0) coordinate (a) -- ({3 * sqrt(3)},0) coordinate (b) -- ({3 * sqrt(3)}, 3) coordinate (c) -- cycle pic["$\theta$", draw, angle eccentricity=1.2, angle radius=1cm] {angle=b--a--c};
+
+        \end{tikzpicture}
+    \end{center}
+    \caption{Diagram of incline} \label{fig:incline}
+\end{figure}
+
+Assume that the body is rolling in uniform accelerated motion. The free body diagram (FBD) of the body is as shown in \autoref{fig:fbd} where $W$ is the weight of the body, $N$ is the normal force, and $F_f$ is the frictional force.
+As mentioned above, the rolling resistance is the resultant force of all drag forces resisting the rolling motion of the body, so that does not have a clear definition.
+Hence, in this paper, we assume the rolling resistance is formed as the asymmetric distribution of the normal force as shown in \autoref{fig:normalforcedistribution}~\cite{IshikawawaRollingResistance}.
+The assumption is because if we assume the direction of the rolling resistance is the opposite to the direction of motion, which is upper to the incline, the direction of the torque caused by the rolling resistance is the same as the resultant torque, $\Sigma \tau$, which contradicts with the definition that the rolling resistance is a drag force.
+
+Hysteresis losses from the viscoelasticity of the material of the body mainly cause asymmetric distribution.
+Viscoelasticity is the property that exhibits both viscous and elastic characteristics when undergoing deformation~\cite{Viscoelasticity2023}.
+When the body is rolling, the part in contact with the ground is deformed, and the deformation is recovered when the body lifts off the ground.
+The difference in force between the deformation and the recovery is the hysteresis losses.
+Hysteresis is the dependence of the state of a system on its history~\cite{Hysteresis2023}.
+Therefore, the rolling body has a larger normal force when it is in contact with the ground than when it lifts off the ground.
+This causes the asymmetric distribution of the normal force.
+Since the center of the normal force is acting forward than weight, it causes a torque in the opposite direction to the resultant torque, $\Sigma \tau$.
+This torque is considered the torque caused by the rolling resistance, $F_{rr}$, so it does not appear in the FBD.
+
+However, rolling resistance is often mentioned as the force acting at the contact between the body and the ground with a parallel direction to the ground~\cite{JATMA}~\cite{murataSimulationRollingResistance2015}. Hence, I interpreted the magnitude of rolling resistance not as the magnitude of normal force but as the magnitude of the force needed to cause the torque caused by the rolling resistance at the contact between the body and the ground.
+Therefore, the toques of the body are as shown in \autoref{fig:torques}.
+
+\begin{figure}[h]
+
+    \begin{center}
+        \begin{tikzpicture}
+
+            \coordinate(o)at(0,0);
+
+            \draw[ultra thick] (o) circle (1);
+
+            \draw[->] (o) -- (0, -3) node [left] {$W$};
+
+            {[rotate=30]
+
+            \draw[->] (-0.3, -1) -- (-0.3,1.6) node[above] {$N$};
+
+            \draw[dashed, ->] (o) -- (-1.5,0) node [below] {$W\sin(\theta)$};
+
+            \draw[dashed, ->] (o) -- (0, -2.6) node [right] {$W\cos(\theta)$};
+
+            \draw[->] (0,-1) -- (0.9,-1) node [above] {$F_f$};
+
+            }
+        \end{tikzpicture}
+
+    \end{center}
+    \caption{Free body diagram of a rolling object} \label{fig:fbd}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \draw[->] (-2, {2/sqrt(2)+sqrt(3) * 3/4}) arc (135:180:2.2) node [above right] {$\Sigma \tau$};
+        \draw [ultra thick] (0.75,0) arc (-60:240:1.5);
+        \node at (0,{sqrt(3) * 3/4})[circle,fill,inner sep=1.5pt]{};
+        \draw (-3,0) -- (3,0);
+        {[->, red]
+        \draw (-0.6,0) -- (-0.6,0.3);
+        \draw (-0.45,0) -- (-0.45,0.6);
+        \draw (-0.3,0) -- (-0.3,0.9);
+        \draw (-0.15,0) -- (-0.15,1.2);
+        \draw (0,0) -- (0,1);
+        \draw (0.15,0) -- (0.15,0.8);
+        \draw (0.3,0) -- (0.3,0.6);
+        \draw (0.45,0) -- (0.45,0.4);
+        \draw (0.6,0) -- (0.6,0.2);
+        }
+    \end{tikzpicture}
+    \caption{Distribution of normal force} \label{fig:normalforcedistribution}
+\end{figure}
+
+\begin{figure}[htbp]
+
+    \begin{center}
+        \begin{tikzpicture}[rotate=30]
+
+            \coordinate(o)at(0,0);
+
+            \draw[ultra thick] (o) circle (1);
+
+            \draw[dashed, ->] ({1.2 * cos(150)}, {1.2 * sin(150)}) arc (150:210:1.2) node[midway, left] {$\Sigma \tau$};
+
+            \draw[->] (0, -1.15) arc (270:350:1.15) node[right] {$rF_f$};
+            \draw[->] (0, -1.25) arc (270:250:1.25) node[below] {$rF_{rr}$};
+        \end{tikzpicture}
+
+    \end{center}
+    \caption{Torques of the body} \label{fig:torques}
+\end{figure}
+
+Since the body is in uniform accelerated motion in the direction of the incline, the equation of motion is,
+
+\begin{align}
+    \Sigma F_x & = ma                                \\
+               & = W \sin(\theta) - F_f   \label{Fx}
+\end{align}
+
+where $m$ is the mass of the body, $a$ is the linear acceleration of the body, $W$ is the weight of the body, $\theta$ is the angle of the incline, $F_{rr}$ is the rolling resistance, and $F_f$ is the frictional force.
+
+The body is in equilibrium in the direction perpendicular to the incline, so the equation of equilibrium is,
+
+\begin{align}
+    \Sigma F_y & = 0                             \\
+               & = W \cos(\theta) - N \label{Fy}
+\end{align}
+
+where $N$ is the normal force.
+
+Since the body is in uniform accelerated motion, the angular acceleration $\alpha$ is constant so that the resultant torque $\Sigma \tau$ is also constant.
+Hence, the equation of torque is,
+
+\begin{align}
+    \Sigma \tau & = I \alpha                      \\
+                & = rF_f - rF_{rr} \label{torque}
+\end{align}
+
+where $I$ is the moment of inertia of the body, $\alpha$ is the angular acceleration, and $r$ is the radius of the body.
+
+We assume that the body is rolling without slipping.
+Hence, the angular acceleration $\alpha$ can be expressed as,
+
+\begin{equation}
+    \alpha = \frac{a}{r}
+\end{equation}
+
+Solve for $F_f$ from \eqref{torque},
+
+\begin{align}
+    I \alpha      & = rF_f - rF_{rr}                      \\
+    I \frac{a}{r} & = rF_f - rF_{rr}                      \\
+    F_f           & = \frac{I a}{r^2} + F_{rr} \label{Ff}
+\end{align}
+
+From \eqref{Fx},
+
+\begin{align}
+    ma   & = W \sin(\theta) - F_f                             \\
+         & = mg \sin(\theta) - \qty(\frac{I a}{r^2} + F_{rr}) \\
+    F_rr & = mg \sin(\theta) -\frac{I a}{r^2} - ma
+\end{align}
+
+Here, to determine the moment of inertia $I$, we assume that the mass is equally distributed in the body.
+The rod is a cylinder and the wheels are hollow cylinders.
+Then the moment of inertia of the body can be expressed as,
+
+\begin{align}
+    I & = m_r r_r^2 + \frac{1}{8} m_w \qty(r_r^2 + r^2)
+\end{align}
+
+where $m_r$ is the mass of the rod, $m_w$ is the total mass of the wheels, $r_r$ is the radius of the rod, and $r$ is the radius of the wheels.
+
+TODO: fix the calculation of the moment of inertia
+
+\begin{align}
+    m_r & = m - m_w                                                \\
+    I   & = (m - m_w) r_r^2 + \frac{1}{8} m_w \qty(r_r^2 + r^2)    \\
+        & = mr_r^2 - \frac{7}{8} m_w r_r^2 + \frac{1}{8} m_w r^2   \\
+        & = mr_r^2 + m_w \qty(\frac{1}{8} r^2 - \frac{7}{8} r_r^2)
+\end{align}
+
+Therefore, we can now derive the equation for rolling resistance from mass, radius, and acceleration.
+
+\begin{align}
+    F_{rr} & = mg \sin(\theta) -\frac{I a}{r^2} - ma                                                                              \\
+           & = mg \sin(\theta) -\frac{\qty[mr_r^2 + m_w \qty(\frac{1}{8} r^2 - \frac{7}{8} r_r^2)] a}{r^2} - ma                   \\
+           & = mg \sin(\theta) - ma \qty(\frac{r_r^2}{r^2} + 1) + m_w a \qty(\frac{7}{8} \frac{r_r^2}{r^2} - \frac{1}{8})         \\
+           & = m \qty[g \sin(\theta) - a \qty(\frac{r_r^2}{r^2} + 1)] + \frac{1}{8}m_w a \qty(\frac{7r_r^2}{r^2} - 1) \label{Frr}
+\end{align}
+
+In this way, the rolling resistance can be calculated from acceleration, mass, and radius~\cite{kouhei}.
