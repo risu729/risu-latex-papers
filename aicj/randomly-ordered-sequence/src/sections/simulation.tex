@@ -1,0 +1,169 @@
+\section{Simulation}
+
+First, simulate the problem using a computer program to make a hypothesis.
+I selected Java as a programming language because it is famous~\cite{StackOverflowDeveloper2022} and fast~\cite{SimpleWhichPrograms}.
+Also, I used Stream API of Java, the relatively modern feature to write iterations, for easy parallel computing\footnote{Parallel computing is a computation that carries out many calculations simultaneously.~\cite{ParallelComputing2023, onozatyNotesParallelStream2022}.}.
+The operation to count $M$ can be written as the following algorithm:
+\begin{enumerate}
+  \item
+        Let $k$ be the $M$ for the subsequence traverse.
+        Initially, $k=0$.
+  \item
+        Take the first term.
+  \item
+        If the element equals $k+1$, increment $k$ by $1$; otherwise, do nothing.
+  \item
+        Repeat the previous two operations until the last term.
+        $k$ at the last is $M$ for the sequence.
+\end{enumerate}
+The full source code of the simulation can be found in \autoref{sec:simprogram}. \\
+\mintinline{java}{Simulation::countM} method shows the algorithm above.
+Note that the actual program includes parts to skip unnecessary operations.
+
+I ran the simulation a hundred million times for each $E(n,m)$.
+The Java version used in the simulation is the following:
+\begin{minted}
+  [fontsize=\footnotesize]
+  {text}
+  java 20.0.1 2023-04-18
+  Java(TM) SE Runtime Environment (build 20.0.1+9-29)
+  Java HotSpot(TM) 64-Bit Server VM (build 20.0.1+9-29, mixed mode, sharing)
+\end{minted}
+
+The simulation result is shown in \autoref{fig:simresult1} and \autoref{fig:simresult2}.
+From \autoref{fig:simresult1}, I hypothesized that $\displaystyle\lim_{n\to\infty}E(n,m)$ converges to the value smaller than $m+1$ but not to $m+1$.
+From \autoref{fig:simresult2}, I hypothesized that $\displaystyle\lim_{m\to\infty}E(n,m)$ converges to $n$.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        axis lines = left,
+        xlabel = {$n$},
+        ylabel = {$E(n,1)$},
+        xmin=0, xmax=10,
+        ymin=0, ymax=6,
+        only marks,
+        mark size=1pt,
+        nodes near coords,
+        nodes near coords style={font=\tiny},
+        legend pos=north west,
+      ]
+      \addplot+[nodes near coords align={below}] coordinates {
+          (1,1.000000)(2,1.499923)(3,1.666618)(4,1.708292)(5,1.716741)(6,1.717875)(7,1.718009)(8,1.718170)(9,1.718181)(10,1.718347)
+        };
+      \addlegendentry{$m=1$}
+      \addplot+[nodes near coords align={right}] coordinates {
+          (1,1.000000)(2,1.950012)(3,2.727490)(4,3.256562)(5,3.559162)(6,3.705107)(7,3.766890)(8,3.789810)(9,3.797782)(10,3.799641)
+        };
+      \addlegendentry{$m=3$}
+      \addplot+[nodes near coords align={above}] coordinates {
+          (1,1.000000)(2,1.996005)(3,2.960469)(4,3.835026)(5,4.555592)(6,5.088437)(7,5.441050)(8,5.650142)(9,5.762393)(10,5.816853)
+        };
+      \addlegendentry{$m=5$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The simulation result of when $m$ is fixed} \label{fig:simresult1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        axis lines = left,
+        xlabel = {$m$},
+        ylabel = {$E(5,m)$},
+        xmin=0, xmax=10,
+        ymin=0, ymax=7,
+        only marks,
+        mark size=1pt,
+        nodes near coords,
+        nodes near coords style={font=\tiny},
+        legend pos=north west,
+      ]
+      \addplot+[nodes near coords align={below}] coordinates {
+          (1,1.666788)(2,2.355593)(3,2.727425)(4,2.893372)(5,2.960467)(6,2.985848)(7,2.995087)(8,2.998316)(9,2.999435)(10,2.999813)
+        };
+      \addlegendentry{$n=3$}
+      \addplot+[nodes near coords align={right}] coordinates {
+          (1,1.716556)(2,2.710356)(3,3.559215)(4,4.169464)(5,4.555488)(6,4.776235)(7,4.892840)(8,4.950758)(9,4.978124)(10,4.990550)
+        };
+      \addlegendentry{$n=5$}
+      \addplot+[nodes near coords align={above}] coordinates {
+          (1,1.718420)(2,2.755230)(3,3.790067)(4,4.771741)(5,5.649928)(6,6.380342)
+        };
+      \addlegendentry{$n=8$}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{The simulation result of when $n$ is fixed} \label{fig:simresult2}
+\end{figure}
+
+\subsection{Pseudo-Random Number Generator}
+
+This code uses pseudo-random number generators (PRNGs) to generate random numbers.
+PRNGs generate pseudo-random numbers using algorithms based on mathematical theorems~\cite{PseudorandomNumberGenerator2023}.
+Hardware random number generators are also available but are not commonly used except for cryptographic purposes because they are much slower than PRNGs~\cite{HardwareRandomNumber2023}.
+There are many algorithms of PRNGs, and they have different characteristics.
+The \mintinline
+{java}{java.util.random} package, a modern package of programs of PRNGs introduced in Java 17 on September 14th, 2021, provides the Legacy group, the Xoroshiro/Xoshiro group, and the LXM group~\cite{JavaUtilRandom, guysteeleJEP356Enhanced2017}.
+The Legacy group is the oldest group of algorithms, and it is not recommended to use because some of them are not sufficiently random~\cite{JavaUtilRandom}.
+The Xoroshiro/Xoshiro group is a high-quality multi-purpose PRNG created by Sebastiano Vigna and David Blackman~\cite{sebastianovignaXoshiroXoroshiroGenerators, blackmanScrambledLinearPseudorandom2021}.
+The LXM group is the modern PRNG created by
+Sebastiano Vigna and Guy L. Steele Jr.
+It mixes the random numbers generated by the Xoroshiro/Xoshiro group and linear congruential generators (LCGs)\footnote{LCGs are one of the Legacy group. However, it can still be used if the results are properly mixed with other PRNGs' results~\cite{LinearCongruentialGenerator2023, andantePseudorandomNumberGeneration2023}.}~\cite{LXMBetterSplittable2021, JavaUtilRandom}.
+The LXM group is better than Xoroshiro/Xoshiro group in terms of the quality of random numbers generated~\cite{andantePseudorandomNumberGeneration2023}.
+However, they are slower than Xoroshiro/Xoshiro group since they need more operations to mix the results~\cite{andantePseudorandomNumberGeneration2023}.
+So, I selected the Xoroshiro/Xoshiro group for this simulation to make it faster because it needs to generate many trials.
+Also, the quality of pseudo-random numbers of the Xoroshiro/Xoshiro group is sufficient for this simulation.
+
+\begin{minted}
+[fontsize=\footnotesize]
+{java}
+var algorithm = n * m < 29 ? "Xoroshiro128PlusPlus" : "Xoshiro256PlusPlus";
+\end{minted}
+
+This line switches the algorithm depending on the sequence size to shuffle, $nm$, to use suitable PRNG in terms of its period.
+Since PRNGs use algorithms, each has a period that generates the same random numbers afterward.
+For example, if a PRNG has a period of 10, the 1st and 11th random numbers generated are the same, and the 2nd and 12th are the same.
+Hence, to simulate random permutations, the period should be larger than the number of possible permutations; otherwise, some permutations will never be generated~\cite{JavaUtilRandom}.
+
+Also, since this program computes in parallel, a bunch of numbers of PRNGs is created using the jump algorithm, which jumps the internal state of PRNG forward~\cite{JumpableGenerator}.
+For example, again, assume the PRNG has a period of 10, then the jump algorithm creates another PRNG the same as the original PRNG after generating 5 random numbers.
+In real, the amount of jump is around $2^{64}$, so the two PRNGs can be safely assumed statistically independent.
+The PRNG created by the jump algorithm should not generate random numbers more than the amount of jump or the square root and the period of the original PRNG to keep them statistically independent~\cite{JumpableGenerator}.
+However, the actual period does not decrease, so we can still use them to simulate large permutations.
+
+Overall, the total number of possible permutations should be much less than the period of PRNG. In this simulation, while the periods of the Xoroshiro/Xoshiro group are expressed in the form of $2^p - 1$, the inequality is,
+\begin{align}
+  (nm)! \cdot 2^{30} & < 2^p - 1              \\
+  (nm)!            & \lessapprox 2^{(p-30)} \\
+  \log_2 (nm)!     & \lessapprox p - 30
+\end{align}
+Note that the constant $2^{30}$ is based on the example shown in the Java API Specification~\cite{JavaUtilRandom}.
+The period of Xoroshiro128PlusPlus is $2^{128} - 1$~\cite{JavaUtilRandom}.
+Hence,
+\begin{equation}
+  \log_2 (nm)! \lessapprox 98
+\end{equation}
+Solve the inequality by Wolfram|Alpha\footnote{Wolfram|Alpha is a website where we can get answers from dynamic calculations~\cite{WolframAlpha}. It is also available to compute the math equations.},
+\begin{equation}
+  nm \lessapprox 29
+\end{equation}
+The period of Xoshiro256PlusPlus is $2^{256} - 1$~\cite{JavaUtilRandom}.
+Similarly,
+\begin{align}
+  \log_2 (nm)! & \lessapprox 226 \\
+  nm           & \lessapprox 53
+\end{align}
+Therefore, if $nm$ is less than 29, use Xoroshiro128PlusPlus; if not, use Xoshiro256PlusPlus.
+The maximum $nm$ we can safely compute in this simulation is $52$.
+
+From the simulation result, the execution time of Xoroshiro128PlusPlus is $12$ times faster than Xoshiro256PlusPlus.
+When $m=1$ and with a hundred million trials for each, the execution time is $\SI{5462}{\milli\second}$ when $n=28$, but it is $\SI{62038}{\milli\second}$ when $n=29$.
+So, using Xoshiro256PlusPlus also for small sequences instead of switching the algorithm is inefficient.
+
+\subsection{Shuffle Algorithm}
+
+This program uses Fisher-Yates shuffle to shuffle arrays.
+Fisher-Yates shuffle is the most optimal shuffle algorithm in the aspect of performance~\cite{FisherYatesShuffle2023, kuropanda2013}.
+I referenced the implementation of it in \mintinline{java}{java.util.Collections::shuffle}~\cite{JdkSrcJava2022} to implement the algorithm for an array since Java does not provide it by default.

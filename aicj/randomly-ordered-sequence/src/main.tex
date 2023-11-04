@@ -1,0 +1,63 @@
+\documentclass[a4paper, titlepage, 12pt]{article}
+
+\usepackage{packages}
+
+\mathtoolsset{showonlyrefs}
+
+\begin{document}
+
+\begin{titlepage}
+  \vspace*{\fill}
+  \centering
+
+  Group 5 \\
+  Mathematics: Analysis and Approaches HL
+
+  \vspace{4cm}
+
+  \textbf{Title:} \\
+  The Properties of the Order of Elements of a Shuffled Sequence
+  \vspace{1cm}
+
+  \textbf{RQ:} \\
+  How can the expected value of the maximum integer taken from the shuffled sequence in the ascending order starting from $1$ when traversing from the first term to the last term be derived?
+  \vspace{4cm}
+
+  Taku Kodama
+
+  \vspace*{\fill}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\input{sections/introduction.tex}
+
+\input{sections/problem.tex}
+
+\input{sections/simulation.tex}
+
+\section{Solve for Cases when the Elements are Unique}
+To simplify the problem, solve for the specific cases when $m=1$.
+
+\input{sections/recurrence.tex}
+
+\input{sections/explicit.tex}
+
+\input{sections/general.tex}
+
+\input{sections/conclusion.tex}
+
+\newpage
+\begin{singlespacing}
+    \printbibliography[heading=bibintoc]
+\end{singlespacing}
+
+\newpage
+\appendix
+
+\input{sections/simprogram.tex}
+
+\input{sections/recprogram.tex}
+
+\end{document}

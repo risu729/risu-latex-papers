@@ -1,0 +1,66 @@
+\section{Source Code of the Simulation} \label{sec:simprogram}
+
+\begin{minted}
+  [frame=lines, framesep=2mm, baselinestretch=1.2, fontsize=\footnotesize, linenos]
+  {java}
+  import java.util.Arrays;
+  import java.util.random.RandomGenerator;
+  
+  public class Simulation {
+    public static void simulate(int n, int m, int trials) {
+      if (n * m >= 53) {
+        throw new IllegalArgumentException();
+      }
+      var algorithm = n * m < 29 ? "Xoroshiro128PlusPlus" : "Xoshiro256PlusPlus";
+      var startTime = System.nanoTime();
+  
+      // Create the multiset O_{n,m}
+      var o = new int[n * m];
+      for (var i = 1; i <= n; i++) {
+        Arrays.fill(o, (i - 1) * m, i * m, i);
+      }
+  
+      var result =
+          RandomGenerator.JumpableGenerator.of(algorithm)
+              .rngs(trials)
+              .parallel()
+              .map(rnd -> shuffle(o, rnd))
+              .mapToInt(array -> countM(array, n))
+              .average()
+              .orElseThrow();
+  
+      var endTime = System.nanoTime();
+      System.out.printf(
+          "n=%d, m=%d, trials=%d, result=%f, time=%dms%n",
+          n, m, trials, result, (endTime - startTime) / 1_000_000);
+    }
+  
+    // Shuffles the array using the Fisher-Yates algorithm
+    private static int[] shuffle(int[] array, RandomGenerator rnd) {
+      var len = array.length;
+      var copy = new int[len];
+      System.arraycopy(array, 0, copy, 0, len);
+      for (var i = len - 1; i > 0; i--) {
+        var j = rnd.nextInt(i + 1);
+        var tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+  
+    // Count the maximum integer M
+    private static int countM(int[] seq, int n) {
+      var count = 0;
+      for (var j : seq) {
+        if (j == count + 1) {
+          count++;
+          if (count == n) {
+            break;
+          }
+        }
+      }
+      return count;
+    }
+  }
+\end{minted}

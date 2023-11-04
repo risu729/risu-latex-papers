@@ -1,0 +1,179 @@
+\subsection{Solve by an Explicit Formula}
+
+In the previous solution, I could not solve it because the recurrence relation was complicated.
+Next, solve not by the recurrence relation but by the explicit formula of $E(n,1)$.
+
+When $n=4$, the number of permutations $P_{4,1}$ is $4! = 24$.
+Group them by $M$.
+\begin{align}
+  M=4 & : \qty{ \begin{array}{l}
+                    \qty(1,2,3,4)
+                  \end{array} }        \\
+  M=3 & : \qty{ \begin{array}{l}
+                    \qty(\mathbf{4},1,2,3),
+                    \qty(1,\mathbf{4},2,3),
+                    \qty(1,2,\mathbf{4},3)
+                  \end{array} } \\
+  M=2 & : \qty{ \begin{array}{l}
+                    \qty(4,\mathbf{3},1,2),
+                    \qty(\mathbf{3},4,1,2),
+                    \qty(\mathbf{3},1,4,2),
+                    \qty(\mathbf{3},1,2,4) \\
+                    \qty(4,1,\mathbf{3},2),
+                    \qty(1,4,\mathbf{3},2),
+                    \qty(1,\mathbf{3},4,2),
+                    \qty(1,\mathbf{3},2,4)
+                  \end{array} } \\
+  M=1 & : \qty{ \begin{array}{l}
+                    \qty(4,3,\mathbf{2},1),
+                    \qty(3,4,\mathbf{2},1),
+                    \qty(3,\mathbf{2},4,1),
+                    \qty(3,\mathbf{2},1,4) \\
+                    \qty(4,\mathbf{2},3,1),
+                    \qty(\mathbf{2},4,3,1),
+                    \qty(\mathbf{2},3,4,1),
+                    \qty(\mathbf{2},3,1,4) \\
+                    \qty(4,\mathbf{2},1,3),
+                    \qty(\mathbf{2},4,1,3),
+                    \qty(\mathbf{2},1,4,3),
+                    \qty(\mathbf{2},1,3,4)
+                  \end{array} }
+\end{align}
+Here, we can see that if $M=k$ where $1 \leq k \leq n-1$, then $k+1$ in the permutations are always at prior positions than $k$.
+For example, in the case of $M=2$, $3$ is always at prior positions than $2$.
+It is trivial in this situation because the elements are unique.
+
+The number of permutations with $M=k$ can be calculated by inserting elements from $k+1$ to $n$ in a suitable position in the ascending order sequence from $1$ to $k$.
+For example, if $n=4$ and $M=2$, the sequence is $1,2$.
+$3$ can be inserted before $1$ or between $1$ and $2$, but not after $2$.
+Then, $4$ can be inserted freely into the sequence of $1,2,3$, which has $4$ possible positions.
+Hence, the number of permutations with $M=2$ is $2 \cdot 4 = 8$.
+In general, the number of permutations with $M=k$ is $k\, \qty(k+2) \qty(k+3) \cdots\, n$ where $k \leq n-2$.
+If $k = n$, the number of permutations is $1$; if $k = n-1$, the number of permutations is $n-1$.
+Since the total number of permutations is $n!$,
+%
+\begin{align}
+  \begin{split}
+    E(n,1) & = \frac{1}{n!} \left[1 \cdot n + \qty(n-1)\qty(n-1) + \qty(n-2)\,n\,\qty(n-2) \right. \\
+      &\spind + \qty(n-3)\qty(n-1)\,n\,\qty(n-3) + \qty(n-4)\qty(n-2)\qty(n-1)\,n\,\qty(n-4) \\
+      &\spind + \left. \cdots + 1 \cdot 3 \cdot 4 \cdots \qty(n-1)\,n \cdot 1\right]
+  \end{split}                                                                                  \\
+  \begin{split}
+    & = \frac{1}{n!} \left[n + \qty(n-1)^2 + \qty(n-2)^2 \frac{n!}{\qty(n-1)!} \right. \\
+      & \spind \left. + \qty(n-3)^2 \frac{n!}{\qty(n-2)!} + \qty(n-4)^2 \frac{n!}{\qty(n-3)!} + \cdots + 1^2 \frac{n!}{2!} \right]
+  \end{split}                \\
+   & = \frac{1}{\qty(n-1)!} + \frac{\qty(n-1)^2}{n!} + \frac{\qty(n-2)^2}{\qty(n-1)!} + \frac{\qty(n-3)^2}{\qty(n-2)!} + \frac{\qty(n-4)^2}{\qty(n-3)!} + \cdots + \frac{1^2}{2!} \\
+   & = \frac{1}{\qty(n-1)!} + \sum_{i=2}^{n} \frac{\qty(i-1)^2}{i!}                                                                                                               \\
+   & = \frac{1}{\qty(n-1)!} + \sum_{i=0}^{n} \frac{\qty(i-1)^2}{i!} - \frac{\qty(0-1)^2}{0!} - \frac{\qty(1-1)^2}{1!}                                                             \\
+   & = \frac{1}{\qty(n-1)!} + \sum_{i=0}^{n} \frac{\qty(i-1)^2}{i!} - 1
+\end{align}
+
+Next, consider the limit of $E(n,1)$ as $n$ approaches infinity.
+%
+\begin{align}
+  \lim_{n\to\infty} E(n,1)%
+   & = \lim_{n\to\infty} \qty[\frac{1}{\qty(n-1)!} + \sum_{i=0}^{n} \frac{\qty(i-1)^2}{i!} - 1] \\
+   & = \lim_{n\to\infty} \frac{1}{\qty(n-1)!} + \sum_{i=0}^{\infty} \frac{\qty(i-1)^2}{i!} - 1
+\end{align}
+
+To calculate the limit, introduce the formal definition of the limit of a sequence.
+$E(n,1)$ can be considered as a sequence since only defined for $n \in \mathbb{Z}^+$.
+%
+\begin{itembox}[l]{Definition of the Limit of a Sequence~\cite{LimitSequence2023, DefinitionLimitSequence2021, soraimikanENProof2020}}
+  Let $\qty(a_n)$ be a sequence of real numbers, and $\alpha$ be a real number.
+  We say that $\displaystyle\lim_{n\to\infty} a_n = \alpha$ if and only if
+  \begin{equation}
+    \forall \varepsilon > 0, \exists N \in \mathbb{N}, \forall n \in \mathbb{N}, n\geq N \implies \abs{a_n - \alpha} < \varepsilon
+  \end{equation}
+\end{itembox}
+%
+Note that $\forall$ is a universal quantifier which means ``for all''; $\exists$ is an existential quantifier which means ``there exists''~\cite{QuantifierLogic2023, UniversalQuantification2023, ExistentialQuantification2023, kazukikimuraWhatAreSimple2020, HowUseUniversal2021}.
+
+Prove that $\displaystyle\lim_{n\to\infty} \frac{1}{\qty(n-1)!} = 0$. \\
+Let $\varepsilon > 0$ be arbitrary.
+Take $N \coloneq \left\lceil\frac{1}{\varepsilon}\right\rceil + 1$ and $n \in \mathbb{N}$ such that $n \geq N$.
+Then,
+%
+\begin{align}
+  \abs{\frac{1}{\qty(n-1)!} - 0} %
+   & \leq \abs{\frac{1}{\qty(N-1)!}}                                                                                             \\
+   & = \abs{\cfrac{1}{\qty(\left\lceil\cfrac{1}{\varepsilon}\right\rceil + 1 -1)!}}                                              \\
+   & = \cfrac{1}{\left\lceil\cfrac{1}{\varepsilon}\right\rceil!} \qquad \because k! > 0, k \in \mathbb{N}                        \\
+   & \leq \cfrac{1}{\left\lceil\cfrac{1}{\varepsilon}\right\rceil} \qquad \because k! \geq k, k \in \mathbb{N}                   \\
+   & \leq \cfrac{1}{\cfrac{1}{\varepsilon}} \qquad \because \varepsilon > 0, \left\lceil k \right\rceil \geq k, k \in \mathbb{R} \\
+   & = \varepsilon
+\end{align}
+%
+Let $\varepsilon' \coloneq 2\varepsilon$.
+Then,
+%
+\begin{align}
+  \abs{\frac{1}{\qty(n-1)!} - 0} %
+   & \leq \varepsilon                                \\
+   & = \frac{\varepsilon'}{2}                        \\
+   & < \varepsilon' \qquad \because \varepsilon' > 0
+\end{align}
+Hence, $\forall \varepsilon' > 0, \exists N \in \mathbb{N}, \forall n \in \mathbb{N}, n\geq N \implies \abs{\frac{1}{\qty(n-1)!} - 0} < \varepsilon'$.
+Therefore, from the definition of the limit,
+\begin{equation}
+  \lim_{n\to\infty} \frac{1}{\qty(n-1)!} = 0  \label{eq:lim1}
+\end{equation}
+\qed
+
+Prove that $\displaystyle\sum_{i=0}^{\infty} \frac{\qty(i-1)^2}{i!} = e$ by the squeeze theorem.
+%
+\begin{itembox}[l]{Squeeze Theorem~\cite{SqueezeTheorem2023, masuoProofSqueezeTheorem2022}}
+  Let $\qty(a_n)$, $\qty(b_n)$, and $\qty(c_n)$ be sequences of real numbers, $k$ be a sufficiently large positive integer, and $\alpha$ be a real number.
+  Suppose that $a_k \leq b_k \leq c_k$ and  $\displaystyle\lim_{n\to\infty} a_n = \lim_{n\to\infty} c_n = \alpha$.
+  Then, $\displaystyle\lim_{n\to\infty} b_n = \alpha$.
+\end{itembox}
+%
+This theorem seems trivial but can be proved from the definition of the limit.
+
+Consider the Maclaurin series\footnote{Maclaurin series of a function of $x$ is an infinite sum of terms expressed in its derivatives at $x=0$. It can be used to approximate a function with a polynomial~\cite{TaylorSeries2023, WhatAreTaylor2021}.} of $e^x$.
+%
+\begin{align}
+  e^x & = \sum_{i=0}^{\infty} \frac{\left.\dv[i]{e^x}{x}\right|_{x=0}}{i!} x^i \\
+      & = \sum_{i=0}^{\infty} \frac{e^0}{i!} x^i                               \\
+      & = \sum_{i=0}^{\infty} \frac{x^i}{i!}
+\end{align}
+%
+If $x = 1$,
+\begin{equation}
+  e = \sum_{i=0}^{\infty} \frac{1}{i!}
+\end{equation}
+%
+Also,
+\begin{align}
+  \sum_{i=0}^{\infty} \frac{i\qty(i-1)}{i!} %
+   & = \frac{0\qty(0-1)}{0!} + \frac{1\qty(1-1)}{1!} + \sum_{i=2}^{\infty} \frac{i\qty(i-1)}{i!} \\
+   & = 0 + 0 + \sum_{i=2}^{\infty} \frac{1}{\qty(i-2)!}                                          \\
+   & = \sum_{i=0}^{\infty} \frac{1}{i!}                                                          \\
+   & = e
+\end{align}
+%
+Hence,
+\begin{equation}
+  \sum_{i=0}^{\infty} \frac{1}{i!} = \sum_{i=0}^{\infty} \frac{i\qty(i-1)}{i!} = e
+\end{equation}
+%
+When $k \in \mathbb{Z}^{+}$,
+\begin{alignat}{2}
+  1                           & \leq \qty(k-1)^2                           &  & \leq k\qty(k-1)                           \\
+  \frac{1}{k!}                & \leq \frac{\qty(k-1)^2}{k!}                &  & \leq \frac{k\qty(k-1)}{k!}                \\
+  \sum_{i=0}^{k} \frac{1}{i!} & \leq \sum_{i=0}^{k} \frac{\qty(i-1)^2}{i!} &  & \leq \sum_{i=0}^{k} \frac{i\qty(i-1)}{i!} \\
+\end{alignat}
+%
+Therefore, from the squeeze theorem,
+\begin{equation}
+  \sum_{i=0}^{\infty} \frac{\qty(i-1)^2}{i!} = e \label{eq:lim2}
+\end{equation}
+\qed
+
+From \eqref{eq:lim1} and \eqref{eq:lim2},
+\begin{align}
+  \lim_{n\to\infty} E(n,1)% 
+   & = \lim_{n\to\infty} \frac{1}{\qty(n-1)!} + \sum_{i=0}^{\infty} \frac{\qty(i-1)^2}{i!} - 1 \\
+   & = 0 + e - 1                                                                               \\
+   & = e - 1
+\end{align}

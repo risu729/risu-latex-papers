@@ -1,0 +1,51 @@
+\section{Introduction}
+
+I am a Minecraft\footnote{Minecraft is a famous three-dimensional sandbox game. Players can freely explore, interact with, and modify a dynamically-generated map, a world.~\cite{Minecraft}} Tech player.
+Since Minecraft has features to create circuits or complicated systems, many Tech players develop tech.
+For example, sammuyuri and his team made Minecraft in Minecraft using a computer and a display they developed in it~\cite{sammyuriMadeMinecraftMinecraft2022}.
+Matthew Bolan and his team made the random number generator\footnote{Random number generator is a program to generate random numbers in a computer.} cracker in Minecraft~\cite{matthewbolanMessDetectorInterdimensional2023} using a computer they developed and a math theorem they investigated by reverse engineering the Minecraft source code.
+My friends and I made the fastest, $\SI{360}{\kilo\meter\per\hour}$, transportation system in Minecraft, except for flying or teleporting.
+The system uses a bug that allows a player to be pushed a long distance instantly.
+The distance be pushed in once is $\SI{10}{\meter}$, and we can push $10$ times per second, so the velocity is $\SI{100}{\meter\per\second} = \SI{360}{\kilo\meter\per\hour}$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=10cm]{minecraft.png}
+  \caption{The transportation system}
+\end{figure}
+
+To develop a faster system, we tried to increase the number of pushes in a second since we could not increase the distance anymore; the distance is $\SI{1}{\meter}$ usually.
+The limitation of $10$ times per second is because Minecraft only proceeds the state of everything in it only in the period.
+However, Minecraft has internal orders in updates in $\SI{0.1}{\second}$, so we can increase the number of pushes using it.
+The internal order of pushes must be from the move's start to the end to move successfully, but the internal orders are indeterminate, so we can only assume they are in random order.
+Hence, we increased the number of pushing components in one segment.
+
+\autoref{img:system1} and \autoref{img:system2} show the idea of the transportation system.
+The gray squares are the pushing components, and the lime square and translucent lime square represent the initial and final position of the player, respectively.
+The white circled numbers are the internal orders of the movement of the pushing components.
+If the number of pushing components is $1$ for each segment like \autoref{img:system1}, the player is only pushed once in $\SI{0.1}{\second}$. However, if the number of pushing components is $2$ for each segment like \autoref{img:system2}, the player is pushed thrice in $\SI{0.1}{\second}$ because the pushing components of ③, ④, and ⑥ move the player.
+The velocity of the system is the distance divided by the time, so the velocity of the system in \autoref{img:system1} is $\SI{10}{\meter\per\second}$, and the velocity of the system in \autoref{img:system2} is $\SI{30}{\meter\per\second}$.
+Note that all moves are in $\SI{0.1}{\second}$ and seem simultaneously in the game.
+This way, increasing the number of pushing components in one segment can increase the system's velocity.
+In the game, this is achieved by increasing the player's hitbox by using a boat or a horse, a vehicle with a larger hitbox than a player in the game, and pushing them instead of the player.
+
+\begin{figure}[H]
+  \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[height=5cm]{system1}
+    \subcaption{$1$ components for each segment} \label{img:system1}
+  \end{minipage}
+  \begin{minipage}[b]{0.45\linewidth}
+    \centering
+    \includegraphics[height=5cm]{system2}
+    \subcaption{$2$ components for each segment}\label{img:system2}
+  \end{minipage}
+  \caption{The idea of increasing the velocity}
+\end{figure}
+
+Since the internal orders of the game are indeterminate, the velocity defers in trials.
+So, we tried to calculate the theoretical velocity of the system by assuming the orders were equally possible.
+We initially thought it was not that difficult, but it was complicated, so we could not solve it.
+In this paper, I will determine the system's velocity using math, mainly probabilities and sequences.
+The research question is ``How can the expected value of the maximum integer taken from the shuffled sequence in the ascending order starting from $1$ when traversing from the first term to the last term be derived?''
+The further conditions are shown in the next section.

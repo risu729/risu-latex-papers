@@ -1,0 +1,96 @@
+\section{Define the Problem}
+
+Given a multiset\footnote{Multiset is a set that allows for multiple instances for each of its elements~\cite{Multiset2023}.} $O_{n,m}$ containing all integers between $1$ to $n$, inclusive, and each has multiplicity\footnote{Multiplicity of an element is the number of instances of the element in the multiset~\cite{Multiset2023}.} $m$, where $n, m \in \mathbb{Z}^+$.
+Consider a sequence $(r_k)$ that contains all elements of the multiset $O_{n,m}$ and is ordered randomly, which means one of the permutations of $O_{n,m}$ when they are uniformly distributed over all permutations.
+Let the maximum integer that can be taken from the sequence $(r_k)$ in the ascending order starting from $1$ ($1,2,3,\cdots$) when traversing from the first term to the last term be $M$.
+The ascending order refers to the elements in the sequence $(r_k)$, and the indices may not necessarily be consecutive.
+
+\begin{enumerate}
+  \item
+        Derive the multivariable function\footnote{Multivariable function is a function with multiple input variables~\cite{WhatAreMultivariable}.} $E(n,m)$ for $n,m \in \mathbb{Z}^+$ that returns the expected value\footnote{Expected value of a random variable in probability theory is the average of all possible outcomes with their respective probabilities~\cite{ExpectedValue2023}.} for the maximum integer $M$ for the multiset $O_{n,m}$.
+  \item
+        Determine whether $E(n,m)$ converges as $n$ goes to infinity while $m$ is a constant, and find the limit, $\displaystyle\lim_{n\to \infty} E(n,m)$, as a function of $m$ if it converges.
+\end{enumerate}
+
+\subsection{Notations of Collections}
+
+\begin{itemize}
+  \item
+        $\mathbf{\qty(a,b,c)}$ represents a sequence of $a,b,c$, where the order of elements matters and elements do not have to be unique~\cite{Sequence2023}.
+  \item
+        $\mathbf{\qty{a,b,c}}$ represents a set of $a,b,c$, where the order of elements does not matter and elements must be unique~\cite{SetMathematics2023}.
+  \item
+        $\mathbf{\qty[a,b,c]}$ represents a multiset of $a,b,c$, where the order does not matter and elements do not have to be unique~\cite{Multiset2023}.
+\end{itemize}
+
+\subsection{Example}
+
+Let the multiset of all possible permutations $(r_k)$ of $O_{n,m}$ be $P_{n,m}$ in the following examples.
+
+\subsubsection{When the Elements are Unique}
+
+If $n=3, m=1$,
+
+\begin{align}
+  O_{3,1} & = \qty[1,2,3]                            \\
+  P_{3,1} & = \qty[
+      \qty(1,2,3),
+      \qty(1,3,2),
+      \qty(2,1,3),
+      \qty(2,3,1),
+      \qty(3,1,2),
+      \qty(3,2,1)
+  ]                                                  \\
+  M       & = 3,2,1,1,2,1 \qquad \text{respectively to } P_{3,1} \\
+  E(3,1)  & = \overline{M}                           \\
+          & =\frac{3+2+1+1+2+1}{3!}                  \\
+          & = \frac{5}{3}                            \\
+          & \thickapprox 1.67
+\end{align}
+
+Note that the elements of $P_{3,1}$ are equally possible because the possible permutations are uniformly distributed over all permutations.
+
+\subsubsection{When the Elements have Multiplicity}
+
+Multiset that contains elements with multiplicity can be defined as a tuple\footnote{Tuple is a finite ordered list of elements whose length is commonly fixed.~\cite{Tuple2023}} of elements and their multiplicities.
+For example, the multiset contains $a$ and $b$ twice each, $\qty[a,a,b,b]$, can be defined as $\qty(\qty{a,b}, 2)$.
+
+Let the set of all permutations $(r_k)$ of $O_{n,m}$ be $Q_{n,m}$.
+Then, the multiset $P_{n,m}$ can be defined as $P_{n,m} = \qty(Q_{n,m}, m!^n)$, since there are $m!$ permutations for each duplicated element, and there are $n$ elements~\cite{Multiset2023, Permutation2023}.
+
+If $n=2, m=3$,
+
+\begin{align}
+  O_{2,3} & = \{1,1,1,2,2,2\}                                          \\
+  Q_{2,3} & = \qty{
+    \begin{array}{l}
+      \qty(1,1,1,2,2,2),
+      \qty(1,1,2,1,2,2),
+      \qty(1,1,2,2,1,2),
+      \qty(1,1,2,2,2,1) \\
+      \qty(1,2,1,1,2,2),
+      \qty(1,2,1,2,1,2),
+      \qty(1,2,1,2,2,1),
+      \qty(1,2,2,1,1,2) \\
+      \qty(1,2,2,1,2,1),
+      \qty(1,2,2,2,1,1),
+      \qty(2,1,1,1,2,2),
+      \qty(2,1,1,2,1,2) \\
+      \qty(2,1,1,2,2,1),
+      \qty(2,1,2,1,1,2),
+      \qty(2,1,2,1,2,1),
+      \qty(2,1,2,2,1,1) \\
+      \qty(2,2,1,1,1,2),
+      \qty(2,2,1,1,2,1),
+      \qty(2,2,1,2,1,1),
+      \qty(2,2,2,1,1,1) \\
+    \end{array}
+  }                                                                    \\
+  P_{2,3} & = \qty(Q_{2,3}, 3!^2)                                      \\
+  M       & = 2,2,2,2,2, 2,2,2,2,2, 2,2,2,2,2, 2,2,2,2,1               %
+  \ \text{respectively to } Q_{2,3}                                    \\
+  E(2,3)  & = \overline{M}                                             \\
+          & = \frac{\qty(2 \cdot 19 + 1) \cdot 3!^2}{\qty(2 \cdot 3)!} \\
+          & = \frac{39}{20}                                            \\
+          & = 1.95
+\end{align}

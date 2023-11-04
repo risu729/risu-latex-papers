@@ -1,0 +1,19 @@
+\section{Conclusion}
+
+In conclusion, I solved the problem for $m = 1$ using the theorem of probabilities and sequences.
+For the answer, $E(n,1)$ converges to $e-1$.
+Back to the Minecraft transportation system, the velocity of it is $\SI{17.18}{\meter\per\second} \thickapprox \SI{618.58}{\kilo\meter\per\hour}$ when each segment has one pushing component.
+However, I could not find the answer for $m \geq 2$, so the velocity is still unknown when each segment has multiple components.
+My solution using the explicit formula worked well, but it used the condition that the elements are unique to simplify the permutations.
+Hence, it could not be applied to the general cases.
+My other solution, which used a recurrence relation, was complicated and could not completely solve the problem.
+However, using a recurrence relation might be easier to generalize.
+Since I could not solve it even $m=1$, I did not try to use it.
+However, I would like to complete the solution and apply it to general cases for further investigation.
+Also, I want to find the result for $m \geq 2$ by the explicit formula in further investigation.
+
+In the part of the simulation, I could expect the result by it.
+However, the performance of the problem was not that good.
+For safe simulation, I used statistically independent PRNGs for each trial, but it might not be necessary.
+I read through some papers about the algorithms and math theories in PRNGs, but I did not understand them well and only used part of the period to ensure they were used safely.
+I want to improve the program by understanding the theorems of PRNGs and omitting unnecessary operations.
