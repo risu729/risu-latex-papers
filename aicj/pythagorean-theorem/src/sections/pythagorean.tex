@@ -1,0 +1,26 @@
+\section{the Pythagorean theorem}
+
+The Pythagorean theorem is a relation between lengths of sides of a right triangle.
+
+\begin{center}
+  \begin{tikzpicture}
+    \coordinate[label=above left:A] (A) at (0,3);
+    \coordinate[label=right:B] (B) at (4,0);
+    \coordinate[label=below left:C] (C) at (0,0);
+    \draw (A)--(B)--(C)--cycle;
+    \draw pic [draw,angle radius=8pt] {right angle=A--C--B};
+  \end{tikzpicture}
+\end{center}
+
+\begin{equation}
+  \begin{cases}
+    \angle{ACB}=90\tcdegree \\
+    BC=a, CA=b, AB=c
+  \end{cases} \nonumber
+\end{equation}
+
+\begin{equation}
+  c^2=a^2+b^2 \nonumber
+\end{equation}
+
+This theorem has many ways to prove and almost trivial, so I omit that.

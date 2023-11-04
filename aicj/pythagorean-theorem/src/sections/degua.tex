@@ -1,0 +1,71 @@
+\section{Analog of the Pythagorean theorem for three dimension}
+
+In the three-dimensional Pythagorean theorem, lengths of sides correspond to areas of faces. And a right triangle corresponds to a tetrahedron with a right-angle corner (like a corner of a cube). Hence, the three-dimensional Pythagorean theorem might be,
+\[\triangle{BCD}^2 = \triangle{ABC}^2 + \triangle{ACD}^2 + \triangle{ADB}^2 \]
+
+\begin{center}
+  \begin{tikzpicture}
+    \coordinate[label=above:C] (C) at (0,4);
+    \coordinate[label=left:B] (B) at (-1.5,0.8);
+    \coordinate[label=below:A] (A) at (0,0);
+    \coordinate[label=right:D] (D) at (2,1);
+    \draw (C)--(B)--(A)--cycle;
+    \draw (C)--(D)--(A)--cycle;
+    \draw [dashed] (B)--(D);
+    \draw pic [draw,angle radius=8pt] {right angle=C--A--B};
+    \draw pic [draw,angle radius=8pt] {right angle=C--A--D};
+    \draw pic [draw,angle radius=5pt] {right angle=B--A--D};
+  \end{tikzpicture}
+\end{center}
+
+\begin{equation}
+  \begin{cases}
+    \angle{CAB}=\angle{CAD}=\angle{BAD}=90\tcdegree \\
+    AB=b, AC=c, AD=d
+  \end{cases} \nonumber
+\end{equation}
+
+\begin{equation}
+  \begin{split}
+    \triangle{ABC}^2 + \triangle{ACD}^2 + \triangle{ADB}^2 &=(\frac{b \cdot c}{2})^2 + (\frac{c \cdot d}{2})^2 + (\frac{d \cdot b}{2})^2 \\
+    &=\frac{1}{4}(b^2c^2+c^2d^2+d^2b^2) \\
+  \end{split}
+\end{equation}
+
+\begin{equation}
+  \begin{split}
+    \triangle{BCD}^2 &= (\frac{1}{2} \cdot BC \cdot CD \cdot \sin{\angle{BCD}})^2 \\
+    &= (\frac{1}{2} \sqrt{b^2+c^2} \sqrt{c^2+d^2} \cdot \sin{\angle{BCD}})^2 \\
+    &= \frac{1}{4} (b^2+c^2) (c^2+d^2) \cdot \sin^2{\angle{BCD}} \\
+    &=\frac{1}{4} (b^2+c^2) (c^2+d^2) (1-\cos^2{\angle{BCD}}) \\
+  \end{split}
+\end{equation}
+
+\begin{align}
+  BD^2 & = BC^2+CD^2-2\cdot BC \cdot CD \cdot \cos{\angle{BCD}} \\
+  \begin{split}
+    \cos{\angle{BCD}} &= \frac{BC^2+CD^2-BD^2}{2 \cdot BC \cdot CD} \\
+    &= \frac{(b^2+c^2)+(c^2+d^2)-(b^2+d^2)}{2\sqrt{b^2+c^2}\sqrt{c^2+d^2}} \\
+    &= \frac{c^2}{\sqrt{b^2+c^2}\sqrt{c^2+d^2}} \\
+  \end{split}
+\end{align}
+
+\begin{equation}
+  \begin{split}
+    \text{Insert (14) to (12)} \\
+    \triangle{BCD}^2 &= \frac{1}{4}(b^2+c^2)(c^2+d^2)(1-\cos^2{\angle{BCD}}) \\
+    &= \frac{1}{4}(b^2+c^2)(c^2+d^2)(1-(\frac{c^2}{\sqrt{b^2+c^2}\sqrt{c^2+d^2}})^2) \\
+    &= \frac{1}{4}(b^2+c^2)(c^2+d^2)(1-\frac{c^4}{(b^2+c^2)(c^2+d^2)}) \\
+    &= \frac{1}{4}(b^2+c^2)(c^2+d^2)\cdot \frac{(b^2+c^2)(c^2+d^2)-c^4}{(b^2+c^2)(c^2+d^2)} \\
+    &= \frac{1}{4}(b^2c^2+b^2d^2+c^4+c^2d^2-c^4) \\
+    &= \frac{1}{4}(b^2c^2+b^2d^2+c^2d^2)
+  \end{split}
+\end{equation}
+
+Hence, (11) = (15)
+
+\begin{equation}
+  \triangle{BCD}^2 = \triangle{ABC}^2 + \triangle{ACD}^2 + \triangle{ADB}^2
+\end{equation}
+
+The analog of Pythagorean theorem for three dimensions, known as the De Gua's theorem, has proved.
